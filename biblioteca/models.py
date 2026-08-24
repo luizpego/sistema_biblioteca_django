@@ -10,6 +10,7 @@ class livro(models.Model):
     data_de_publicacao = models.DateField()
     disponivel = models.BooleanField(default=False)
     quantidade = models.IntegerField()
+    
 class funcionario(models.Model):
     nome = models.CharField(max_length=25)
     salario = models.DecimalField(max_digits=7, decimal_places=2)

@@ -20,4 +20,5 @@ from biblioteca import views
 urlpatterns = [
     path('', views.inicial),
     path('admin/', admin.site.urls),
-]
+    path('livro/', views.Livro)
+    ]
