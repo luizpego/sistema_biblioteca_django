@@ -6,11 +6,13 @@
     <title>Document</title>
 </head>
 <body>
-    {% for item in livro %}
-    {{item.titulo}}
-    {{item.descricao}}
-    {{item.genero}}
-
-    {% endfor %}
+    <h1>Nome do livro:</h1>
+    {{livro.titulo}}
+    <h1>Nome do autor:</h1>
+    {{livro.autor}}
+    <h1>Descrição:</h1>
+    {{livro.descricao}}
+    <h1>Gênero:</h1>
+    {{livro.categoria}}
 </body>
 </html>
