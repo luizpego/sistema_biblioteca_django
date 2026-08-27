@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Biblioteca Aurora{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'biblioteca/css/styles.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav-shell" aria-label="Navegacao principal">
+            <a class="brand" href="{% url 'inicial' %}" aria-label="Ir para a pagina inicial">
+                <span class="brand-mark" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+                <span class="brand-text">
+                    <strong>Biblioteca Aurora</strong>
+                    <small>Acervo em papel</small>
+                </span>
+            </a>
+
+            <div class="nav-actions">
+                <a href="{% url 'inicial' %}">Acervo</a>
+                {% if user.is_staff %}
+                    <a href="{% url 'painel' %}">Painel</a>
+                    <a href="/admin/">Admin</a>
+                {% endif %}
+                {% if user.is_authenticated %}
+                    <form class="logout-form" method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Sair</button>
+                    </form>
+                {% else %}
+                    <a class="button button-small" href="{% url 'login' %}">Entrar</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <strong>Biblioteca Aurora</strong>
+            <span>Livros, fichas e memoria bem organizados.</span>
+        </div>
+        <a href="{% url 'inicial' %}">Voltar ao acervo</a>
+    </footer>
+</body>
+</html>

@@ -1,21 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-</head>
+{% block title %}Entrar | Biblioteca Aurora{% endblock %}
 
-<body>
-    <form method="post">
-        {% csrf_token %}
-        <p>Usuario</p>
-        <input type="text" name="username"> <!--Os nomes devem ser exatamentes esses para usar com loginview-->
-        <input type="text" name="password">
-        <button type="submit">Enviar</button>
-    </form>
+{% block content %}
+<section class="page-shell login-layout">
+    <div class="login-copy">
+        <p class="eyebrow">Acesso restrito</p>
+        <h1>Entre para cuidar do acervo.</h1>
+        <p>
+            O painel ajuda a acompanhar titulos, exemplares, disponibilidade e cadastros administrativos.
+        </p>
+        <ul>
+            <li>Resumo rapido da biblioteca</li>
+            <li>Atalhos para cadastro de livros</li>
+            <li>Consulta clara para a equipe</li>
+        </ul>
+    </div>
 
-</body>
+    <div class="login-card">
+        <h2>Login</h2>
 
-</html>
+        {% if form.errors %}
+            <div class="form-alert" role="alert">
+                Usuario ou senha invalidos. Confira os dados e tente novamente.
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <p>
+                <label for="{{ form.username.id_for_label }}">Usuario</label>
+                {{ form.username }}
+            </p>
+
+            <p>
+                <label for="{{ form.password.id_for_label }}">Senha</label>
+                {{ form.password }}
+            </p>
+
+            <button class="button" type="submit">Entrar</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

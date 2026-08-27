@@ -1,13 +1,128 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Bem-vindo ao site</h1>
-    <a href="/livro/1/">A guerra atual</a> <br> 
-    <a href="/login/">Logar</a>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Acervo | Biblioteca Aurora{% endblock %}
+
+{% block content %}
+<section class="page-shell hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Catalogo rustico</p>
+        <h1>Folheie o acervo e encontre o proximo livro.</h1>
+        <p>
+            Consulte titulos, autores, categorias e disponibilidade em uma interface com clima de fichario,
+            papel antigo e estantes de madeira.
+        </p>
+
+        <div class="hero-actions">
+            <a class="button" href="#acervo">Ver acervo</a>
+            {% if user.is_staff %}
+                <a class="button-secondary" href="{% url 'painel' %}">Abrir painel</a>
+            {% elif not user.is_authenticated %}
+                <a class="button-secondary" href="{% url 'login' %}">Entrar no sistema</a>
+            {% endif %}
+        </div>
+
+        {% if user.is_staff %}
+            <div class="hero-stats" aria-label="Resumo administrativo do acervo">
+                <div class="stat">
+                    <strong>{{ total_livros }}</strong>
+                    <span>titulos cadastrados</span>
+                </div>
+                <div class="stat">
+                    <strong>{{ total_disponiveis }}</strong>
+                    <span>disponiveis agora</span>
+                </div>
+                <div class="stat">
+                    <strong>{{ total_exemplares }}</strong>
+                    <span>exemplares no total</span>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="library-visual" aria-hidden="true">
+        <div class="shelf-scene">
+            <div class="shelf-row">
+                <span class="book-spine tall green"></span>
+                <span class="book-spine medium wine"></span>
+                <span class="book-spine tall gold"></span>
+                <span class="book-spine short teal"></span>
+                <span class="book-spine medium green"></span>
+                <span class="book-spine tall wine"></span>
+                <span class="book-spine short gold"></span>
+            </div>
+            <div class="shelf-row">
+                <span class="book-spine medium teal"></span>
+                <span class="book-spine tall wine"></span>
+                <span class="book-spine short green"></span>
+                <span class="book-spine tall gold"></span>
+                <span class="book-spine medium teal"></span>
+                <span class="book-spine tall green"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="toolbar-band" id="acervo">
+    <form class="page-shell toolbar" method="get">
+        <div class="field">
+            <label for="q">Buscar no acervo</label>
+            <input id="q" name="q" type="search" value="{{ busca }}" placeholder="Titulo, autor ou categoria">
+        </div>
+
+        <div class="field">
+            <label for="categoria">Categoria</label>
+            <select id="categoria" name="categoria">
+                <option value="">Todas</option>
+                {% for categoria in categorias %}
+                    <option value="{{ categoria }}" {% if categoria == categoria_atual %}selected{% endif %}>{{ categoria }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button class="button" type="submit">Buscar</button>
+        <a class="button-muted" href="{% url 'inicial' %}">Limpar</a>
+    </form>
+</section>
+
+<section class="page-shell">
+    <div class="section-head">
+        <div>
+            <h2>Acervo</h2>
+            <p>Resultados organizados para leitura rapida.</p>
+        </div>
+        {% if user.is_staff %}
+            <span class="count-pill">{{ total_resultados }} resultado(s)</span>
+        {% endif %}
+    </div>
+
+    <div class="book-grid">
+        {% for item in livros %}
+            <a class="book-card" href="{% url 'livro' item.id %}">
+                <div class="book-cover" aria-hidden="true">
+                    <span>{{ item.titulo|slice:":1" }}</span>
+                </div>
+                <div class="book-info">
+                    <h3>{{ item.titulo }}</h3>
+                    <p>{{ item.autor }}</p>
+                    <div class="book-meta">
+                        <span class="category-pill">{{ item.categoria }}</span>
+                        {% if user.is_staff %}
+                            {% if item.disponivel and item.quantidade > 0 %}
+                                <span class="status-pill available">{{ item.quantidade }} disponivel(is)</span>
+                            {% else %}
+                                <span class="status-pill unavailable">Indisponivel</span>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                    <span class="book-link">Ver detalhes</span>
+                </div>
+            </a>
+        {% empty %}
+            <div class="empty-state">
+                <h3>Nenhum livro encontrado</h3>
+                <p>Tente limpar os filtros ou fazer uma nova busca.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,11 +1,90 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel</title>
-</head>
-<body>
-     <a href="/admin/">Painel</a>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Painel | Biblioteca Aurora{% endblock %}
+
+{% block content %}
+<section class="page-shell page-title">
+    <p class="eyebrow">Painel da equipe</p>
+    <h1>Visao geral da biblioteca</h1>
+    <p>Acompanhe o estado do acervo e acesse rapidamente as areas de administracao.</p>
+
+    <div class="metrics-grid">
+        <div class="metric">
+            <strong>{{ total_livros }}</strong>
+            <span>titulos cadastrados</span>
+        </div>
+        <div class="metric">
+            <strong>{{ total_exemplares }}</strong>
+            <span>exemplares totais</span>
+        </div>
+        <div class="metric">
+            <strong>{{ funcionarios_ativos }}</strong>
+            <span>funcionarios ativos</span>
+        </div>
+    </div>
+</section>
+
+<section class="page-shell dashboard-grid">
+    <div class="panel-block">
+        <h2>Atalhos de administracao</h2>
+        <ul class="action-list">
+            <li><a href="/admin/biblioteca/livro/">Gerenciar livros <span>Abrir</span></a></li>
+            <li><a href="/admin/biblioteca/livro/add/">Cadastrar livro <span>Novo</span></a></li>
+            <li><a href="/admin/biblioteca/funcionario/">Funcionarios <span>Equipe</span></a></li>
+            <li><a href="/admin/">Painel do Django <span>Admin</span></a></li>
+        </ul>
+    </div>
+
+    <div class="panel-block">
+        <h2>Status do acervo</h2>
+        <ul class="category-list">
+            <li>
+                <span>Disponiveis para emprestimo</span>
+                <strong>{{ total_disponiveis }}</strong>
+            </li>
+            <li>
+                <span>Indisponiveis ou sem estoque</span>
+                <strong>{{ total_indisponiveis }}</strong>
+            </li>
+        </ul>
+    </div>
+
+    <div class="panel-block">
+        <h2>Categorias</h2>
+        <ul class="category-list">
+            {% for item in categorias %}
+                <li>
+                    <span>{{ item.categoria }}</span>
+                    <strong>{{ item.total }}</strong>
+                </li>
+            {% empty %}
+                <li>
+                    <span>Nenhuma categoria cadastrada</span>
+                    <strong>0</strong>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="panel-block">
+        <h2>Ultimos titulos publicados</h2>
+        <ul class="recent-list">
+            {% for item in livros_recentes %}
+                <li>
+                    <a href="{% url 'livro' item.id %}">
+                        <span>{{ item.titulo }}</span>
+                        <small>{{ item.data_de_publicacao|date:"d/m/Y" }}</small>
+                    </a>
+                </li>
+            {% empty %}
+                <li>
+                    <a href="/admin/biblioteca/livro/add/">
+                        <span>Cadastrar primeiro livro</span>
+                        <small>Novo</small>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}
